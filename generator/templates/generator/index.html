@@ -105,6 +105,16 @@
                         <strong>Click to upload logo</strong>
                         <small>PNG, JPG or JPEG (Max 2MB)</small>
                     </label>
+
+                    <!-- University Name (only shown after a custom logo is uploaded) -->
+                    <div class="field custom-university-field" id="customUniversityField" style="display:none;">
+                        <label for="custom_university_name">University Name</label>
+                        <div class="input-wrap">
+                            <span class="field-icon">🏫</span>
+                            <input id="custom_university_name" name="custom_university_name" type="text"
+                                   placeholder="Enter your university name">
+                        </div>
+                    </div>
                 </div>
 
                 <!-- STEP 2 -->
@@ -314,6 +324,8 @@ const teacherInput = document.getElementById("teacher");
 const titleInput = document.getElementById("title");
 const universitySelect = document.getElementById("university");
 const logoInput = document.getElementById("custom_logo");
+const customUniversityField = document.getElementById("customUniversityField");
+const customUniversityName = document.getElementById("custom_university_name");
 
 const previewName = document.getElementById("previewName");
 const previewRoll = document.getElementById("previewRoll");
@@ -333,10 +345,10 @@ bindPreview(nameInput, previewName, "Your Name");
 bindPreview(rollInput, previewRoll, "Your Roll");
 bindPreview(teacherInput, previewTeacher, "Teacher Name");
 bindPreview(titleInput, previewTitle, "Lecturer / Professor");
+bindPreview(customUniversityName, previewUniversity, "UNIVERSITY NAME");
 
 universitySelect.addEventListener("change", function () {
     const option = this.options[this.selectedIndex];
-    previewUniversity.textContent = this.value ? option.text.trim() : "UNIVERSITY NAME";
 
     const logo = option.dataset.logo;
     if (logo) {
@@ -347,6 +359,16 @@ universitySelect.addEventListener("change", function () {
         previewLogo.src = "";
         previewLogo.style.display = "none";
         logoPlaceholder.style.display = "flex";
+    }
+
+    // Selecting a university from the dropdown overrides any custom upload
+    if (this.value) {
+        customUniversityField.style.display = "none";
+        customUniversityName.value = "";
+        logoInput.value = "";
+        previewUniversity.textContent = option.text.trim();
+    } else {
+        previewUniversity.textContent = "UNIVERSITY NAME";
     }
 });
 
@@ -364,6 +386,14 @@ logoInput.addEventListener("change", function (event) {
     previewLogo.src = imageURL;
     previewLogo.style.display = "block";
     logoPlaceholder.style.display = "none";
+
+    // A custom logo was chosen, so clear any dropdown selection
+    // and reveal the university name field.
+    universitySelect.value = "";
+    customUniversityField.style.display = "block";
+    customUniversityName.focus();
+
+    previewUniversity.textContent = customUniversityName.value.trim() || "UNIVERSITY NAME";
 });
 
 function resetPreview() {
@@ -376,6 +406,9 @@ function resetPreview() {
         previewLogo.src = "";
         previewLogo.style.display = "none";
         logoPlaceholder.style.display = "flex";
+
+        customUniversityField.style.display = "none";
+        customUniversityName.value = "";
     }, 20);
 }
 
