@@ -1,0 +1,396 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment Cover Page Generator</title>
+    <link rel="stylesheet" href="{% static 'generator/style.css' %}">
+</head>
+
+<body>
+<div class="page">
+
+    <!-- HEADER -->
+    <header class="top-header">
+        <div class="brand">
+            <div class="brand-icon">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M8 3.5h11l6 6V27a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/>
+                    <path d="M19 3.5v7h6"/>
+                    <path d="M11 16h8M11 20h6"/>
+                    <path d="m21.2 22.2 2.5-2.5 3 3-2.5 2.5-3.7.8.7-3.8Z"/>
+                </svg>
+            </div>
+            <div>
+                <h1>Assignment <span>Cover Page Generator</span></h1>
+                <p>Create professional and beautiful cover pages for your assignments</p>
+            </div>
+        </div>
+
+        <div class="security-note">
+            <div class="shield">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3 19 6v5c0 4.5-2.7 8.1-7 10-4.3-1.9-7-5.5-7-10V6l7-3Z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+            <div>
+                <strong>Your information is safe with us.</strong>
+                <small>We only store email for our records.</small>
+            </div>
+        </div>
+    </header>
+
+    <main class="layout">
+
+        <!-- FORM -->
+        <section class="card form-card">
+            <div class="section-heading">
+                <div class="heading-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m12 3 1.3 4.1L17 8.5l-3.7 1.4L12 14l-1.3-4.1L7 8.5l3.7-1.4L12 3Z"/>
+                        <path d="m19 13 .7 2.3L22 16l-2.3.7L19 19l-.7-2.3L16 16l2.3-.7L19 13ZM5 14l.6 2L7.5 17l-1.9.7L5 20l-.6-2.3L2.5 17l1.9-.7L5 14Z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>Create Your Cover Page</h2>
+                    <p>Fill in the details below and get your cover page instantly</p>
+                </div>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- STEP 1 -->
+                <div class="step">
+                    <div class="step-title">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 21V7l8-4 8 4v14"/>
+                                <path d="M8 21v-5h8v5M8 9h.01M12 9h.01M16 9h.01M8 12h.01M12 12h.01M16 12h.01"/>
+                            </svg>
+                        </div>
+                        <h3>Select University</h3>
+                    </div>
+
+                    <label for="university" class="sr-only">University</label>
+                    <div class="select-wrap">
+                        <select id="university" name="university">
+                            <option value="">Select university</option>
+                            {% for university in universities %}
+                            <option value="{{ university.id }}"
+                                    data-logo="{% if university.logo %}{{ university.logo.url }}{% endif %}">
+                                {{ university.university_name }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <span class="chevron">⌄</span>
+                    </div>
+
+                    <div class="or-divider"><span>OR</span></div>
+
+                    <label class="upload-label" for="custom_logo">
+                        <span class="upload-dot"></span>
+                        Upload Your Own Logo <span>(Optional)</span>
+                    </label>
+
+                    <label class="upload-box" for="custom_logo">
+                        <input type="file" name="custom_logo" id="custom_logo" accept="image/*">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 16V4M7 9l5-5 5 5"/>
+                            <path d="M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"/>
+                        </svg>
+                        <strong>Click to upload logo</strong>
+                        <small>PNG, JPG or JPEG (Max 2MB)</small>
+                    </label>
+                </div>
+
+                <!-- STEP 2 -->
+                <div class="step">
+                    <div class="step-title">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="8" r="3"/>
+                                <path d="M5 20c.7-3.3 3-5 7-5s6.3 1.7 7 5"/>
+                            </svg>
+                        </div>
+                        <h3>Submitted By</h3>
+                    </div>
+
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="name">Your Name</label>
+                            <div class="input-wrap">
+                                <span class="field-icon">♙</span>
+                                <input id="name" name="submitted_by_name" type="text"
+                                       placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="roll">Roll Number</label>
+                            <div class="input-wrap">
+                                <span class="field-icon">▧</span>
+                                <input id="roll" name="roll" type="text"
+                                       placeholder="Enter your roll number" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div class="step">
+                    <div class="step-title">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="9" cy="8" r="3"/>
+                                <path d="M3 20c.5-3.2 2.5-5 6-5"/>
+                                <path d="M16 8v5M13.5 10.5h5"/>
+                                <path d="M14 20c.4-2.7 2.2-4 5-4"/>
+                            </svg>
+                        </div>
+                        <h3>Submitted To</h3>
+                    </div>
+
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="teacher">Name</label>
+                            <div class="input-wrap">
+                                <span class="field-icon">♙</span>
+                                <input id="teacher" name="submitted_to_name" type="text"
+                                       placeholder="Enter recipient name" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="title">Title / Designation</label>
+                            <div class="input-wrap">
+                                <span class="field-icon">♢</span>
+                                <input id="title" name="title" type="text"
+                                       placeholder="Enter title or designation" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4 -->
+                <div class="step email-step">
+                    <div class="step-title">
+                        <div class="step-number">4</div>
+                        <div class="step-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                <path d="m4 7 8 6 8-6"/>
+                            </svg>
+                        </div>
+                        <h3>Email <span class="optional">(Optional)</span></h3>
+                    </div>
+
+                    <label for="email" class="sr-only">Email</label>
+                    <div class="input-wrap">
+                        <span class="field-icon">✉</span>
+                        <input id="email" name="email" type="email"
+                               placeholder="Enter your email (optional)">
+                    </div>
+                    <p class="email-help">We will store your email for our records (will not be shown on PDF).</p>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="generate">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12M7 10l5 5 5-5"/>
+                            <path d="M4 19h16"/>
+                        </svg>
+                        Generate &amp; Download PDF
+                    </button>
+
+                    <button type="reset" class="reset" onclick="resetPreview()">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 12a8 8 0 1 0 2.3-5.7"/>
+                            <path d="M4 5v5h5"/>
+                        </svg>
+                        Reset
+                    </button>
+                </div>
+
+                <div class="benefits">
+                    <div><span>♔</span> 100% Free</div>
+                    <div><span>♢</span> No Login Required</div>
+                    <div><span>ϟ</span> Instant Download</div>
+                </div>
+            </form>
+        </section>
+
+        <!-- PREVIEW -->
+        <section class="preview-card">
+            <div class="preview-top">
+                <div class="preview-heading">
+                    <div class="eye-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/>
+                            <circle cx="12" cy="12" r="2.7"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h2>Live Preview</h2>
+                        <p>This is how your cover page will look</p>
+                    </div>
+                </div>
+
+                <div class="preview-controls">
+                    <span class="a4-label">A4 Size</span>
+                    <button type="button" class="theme-btn active" id="lightMode" aria-label="Light mode">☀</button>
+                    <button type="button" class="theme-btn" id="darkMode" aria-label="Dark mode">☾</button>
+                </div>
+            </div>
+
+            <div class="paper-shell">
+                <div class="paper" id="paper">
+
+                    <div class="corner corner-tl"></div>
+                    <div class="corner corner-tr"></div>
+                    <div class="corner corner-bl"></div>
+                    <div class="corner corner-br"></div>
+
+                    <div class="paper-logo-wrap">
+                        <div id="logoPlaceholder" class="logo-placeholder">LOGO</div>
+                        <img id="previewLogo" class="paper-logo" src="" alt="University Logo">
+                    </div>
+
+                    <div id="previewUniversity" class="university">UNIVERSITY NAME</div>
+
+                    <div class="ornament-line">
+                        <span></span><i>◆</i><span></span>
+                    </div>
+
+                    <div class="cover-title">
+                        <h2>ASSIGNMENT</h2>
+                        <p>SUBMISSION COVER PAGE</p>
+                    </div>
+
+                    <div class="paper-space"></div>
+
+                    <div class="paper-section submitted-block">
+                        <h3>SUBMITTED BY</h3>
+                        <div class="section-gap"></div>
+                        <div class="paper-row">
+                            <span>Name</span><b>:</b><strong id="previewName">Your Name</strong>
+                        </div>
+                        <div class="paper-row">
+                            <span>Roll</span><b>:</b><strong id="previewRoll">Your Roll</strong>
+                        </div>
+                    </div>
+
+                    <div class="paper-section submitted-to submitted-block">
+                        <h3>SUBMITTED TO</h3>
+                        <div class="section-gap"></div>
+                        <div class="paper-row">
+                            <span>Name</span><b>:</b><strong id="previewTeacher">Teacher Name</strong>
+                        </div>
+                        <div class="paper-row">
+                            <span>Title</span><b>:</b><strong id="previewTitle">Lecturer / Professor</strong>
+                        </div>
+                    </div>
+
+                    <div class="bottom-ornament">
+                        <span></span><i>◆</i><span></span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="preview-tip">💡 Tip: Your logo, text and details will appear exactly as shown in the preview.</p>
+        </section>
+    </main>
+</div>
+
+<script>
+const nameInput = document.getElementById("name");
+const rollInput = document.getElementById("roll");
+const teacherInput = document.getElementById("teacher");
+const titleInput = document.getElementById("title");
+const universitySelect = document.getElementById("university");
+const logoInput = document.getElementById("custom_logo");
+
+const previewName = document.getElementById("previewName");
+const previewRoll = document.getElementById("previewRoll");
+const previewTeacher = document.getElementById("previewTeacher");
+const previewTitle = document.getElementById("previewTitle");
+const previewUniversity = document.getElementById("previewUniversity");
+const previewLogo = document.getElementById("previewLogo");
+const logoPlaceholder = document.getElementById("logoPlaceholder");
+
+function bindPreview(input, target, fallback) {
+    input.addEventListener("input", () => {
+        target.textContent = input.value.trim() || fallback;
+    });
+}
+
+bindPreview(nameInput, previewName, "Your Name");
+bindPreview(rollInput, previewRoll, "Your Roll");
+bindPreview(teacherInput, previewTeacher, "Teacher Name");
+bindPreview(titleInput, previewTitle, "Lecturer / Professor");
+
+universitySelect.addEventListener("change", function () {
+    const option = this.options[this.selectedIndex];
+    previewUniversity.textContent = this.value ? option.text.trim() : "UNIVERSITY NAME";
+
+    const logo = option.dataset.logo;
+    if (logo) {
+        previewLogo.src = logo;
+        previewLogo.style.display = "block";
+        logoPlaceholder.style.display = "none";
+    } else {
+        previewLogo.src = "";
+        previewLogo.style.display = "none";
+        logoPlaceholder.style.display = "flex";
+    }
+});
+
+logoInput.addEventListener("change", function (event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    if (file.size > 2 * 1024 * 1024) {
+        alert("Please choose an image smaller than 2MB.");
+        this.value = "";
+        return;
+    }
+
+    const imageURL = URL.createObjectURL(file);
+    previewLogo.src = imageURL;
+    previewLogo.style.display = "block";
+    logoPlaceholder.style.display = "none";
+});
+
+function resetPreview() {
+    setTimeout(() => {
+        previewName.textContent = "Your Name";
+        previewRoll.textContent = "Your Roll";
+        previewTeacher.textContent = "Teacher Name";
+        previewTitle.textContent = "Lecturer / Professor";
+        previewUniversity.textContent = "UNIVERSITY NAME";
+        previewLogo.src = "";
+        previewLogo.style.display = "none";
+        logoPlaceholder.style.display = "flex";
+    }, 20);
+}
+
+const paper = document.getElementById("paper");
+document.getElementById("lightMode").addEventListener("click", () => {
+    paper.classList.remove("paper-dark");
+    document.getElementById("lightMode").classList.add("active");
+    document.getElementById("darkMode").classList.remove("active");
+});
+
+document.getElementById("darkMode").addEventListener("click", () => {
+    paper.classList.add("paper-dark");
+    document.getElementById("darkMode").classList.add("active");
+    document.getElementById("lightMode").classList.remove("active");
+});
+</script>
+</body>
+</html>
