@@ -7,9 +7,16 @@ SECRET_KEY = "change-this-secret-key-in-production"
 DEBUG = True
 
 ALLOWED_HOSTS = [
-    "assignment-cover-generator.onrender.com",
-    "localhost",
-    "127.0.0.1",
+    'assignment-cover-generator.onrender.com',
+    'nexandigital.online',
+    'www.nexandigital.online',
+    'localhost',
+    '127.0.0.1',
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://nexandigital.online',
+    'https://www.nexandigital.online',
 ]
 
 INSTALLED_APPS = [
