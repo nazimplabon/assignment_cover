@@ -65,7 +65,8 @@ TIME_ZONE = "Asia/Dhaka"
 USE_I18N = True
 USE_TZ = True
 
-STATIC_URL = "static/"
+STATIC_URL = 'static/'
+STATIC_ROOT = BASE_DIR / 'staticfiles' git add 
 
 STATICFILES_DIRS = [
     BASE_DIR / "static",
